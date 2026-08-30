@@ -32,9 +32,14 @@
 #include <sigutils/util/compat-stdlib.h>
 
 #ifndef SIGDIGGER_PKGVERSION
-#  define SIGDIGGER_PKGVERSION \
+#  ifdef __VERSION__
+#    define SIGDIGGER_PKGVERSION \
   "custom build on " __DATE__ " at " __TIME__ " (" __VERSION__ ")"
-#endif /* SUSCAN_BUILD_STRING */
+#  else
+#    define SIGDIGGER_PKGVERSION \
+  "custom build on " __DATE__ " at " __TIME__ " (MSVC)"
+#  endif
+#endif /* SIGDIGGER_PKGVERSION */
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 5, 0)
 #  define sliced(...) mid(__VA_ARGS__)

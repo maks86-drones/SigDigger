@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch SigDigger",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/release/SigDigger.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/build/release",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "${workspaceFolder}/build/release;${workspaceFolder}/../sigdigger-prefix/bin;${workspaceFolder}/../vcpkg/installed/x64-windows/bin;C:\\Program Files\\PothosSDR\\bin;${env:PATH}"
+        },
+        {
+          "name": "SOAPY_SDR_PLUGIN_PATH",
+          "value": "C:\\Program Files\\PothosSDR\\lib\\SoapySDR\\modules0.8"
+        }
+      ],
+      "console": "externalTerminal"
+    },
+    {
+      "name": "Launch SigDigger (portable dist)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/dist/SigDigger/SigDigger.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/dist/SigDigger",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "${workspaceFolder}/dist/SigDigger;${env:PATH}"
+        }
+      ],
+      "console": "externalTerminal"
+    }
+  ]
+}

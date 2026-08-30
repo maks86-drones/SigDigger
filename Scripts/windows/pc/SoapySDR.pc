@@ -1,0 +1,10 @@
+prefix=C:/Program Files/PothosSDR
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: Soapy SDR
+Description: Vendor and platform neutral SDR interface library.
+Version: 0.8.1
+Cflags: -I${includedir}
+Libs: -L${libdir} -lSoapySDR

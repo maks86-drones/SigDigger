@@ -1,0 +1,3 @@
+#ifndef MSVC_COMPAT_SYS_STATVFS_H
+#define MSVC_COMPAT_SYS_STATVFS_H
+#endif

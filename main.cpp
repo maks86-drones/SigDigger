@@ -31,7 +31,20 @@
 #include <FileViewer.h>
 
 #include <cstring>
-#include <getopt.h>
+#ifdef _WIN32
+#  include <getopt.h>
+/* Qt enables UNICODE; use ANSI getopt APIs explicitly. */
+#  undef getopt
+#  undef getopt_long
+#  undef option
+#  undef optarg
+#  define getopt getopt_a
+#  define getopt_long getopt_long_a
+#  define option option_a
+#  define optarg optarg_a
+#else
+#  include <getopt.h>
+#endif
 
 #define MAX_LOG_MESSAGES 20
 

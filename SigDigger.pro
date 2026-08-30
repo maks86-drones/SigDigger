@@ -13,6 +13,20 @@ greaterThan(QT_MAJOR_VERSION, 5): QT += openglwidgets
 TARGET   = SigDigger
 TEMPLATE = app
 
+# Keep qmake/nmake outputs under build/ (not the source root)
+SIGDIGGER_BUILD_ROOT = $$PWD/build
+CONFIG(debug, debug|release) {
+  DESTDIR     = $$SIGDIGGER_BUILD_ROOT/debug
+  OBJECTS_DIR = $$SIGDIGGER_BUILD_ROOT/obj/debug
+} else {
+  DESTDIR     = $$SIGDIGGER_BUILD_ROOT/release
+  OBJECTS_DIR = $$SIGDIGGER_BUILD_ROOT/obj/release
+}
+MOC_DIR      = $$SIGDIGGER_BUILD_ROOT/moc
+RCC_DIR      = $$SIGDIGGER_BUILD_ROOT/rcc
+UI_DIR       = $$SIGDIGGER_BUILD_ROOT/ui
+PRECOMPILED_DIR = $$SIGDIGGER_BUILD_ROOT/pch
+
 DEFINES += QT_DEPRECATED_WARNINGS
 win32:LIBS += -lopengl32
 
@@ -31,7 +45,7 @@ CONFIG += c++1z
 
 CONFIG(release, debug|release): QMAKE_CXXFLAGS+=-D__FILENAME__=\\\"SigDigger\\\"
 CONFIG(debug, debug|release):   QMAKE_CXXFLAGS+=-D__FILENAME__=__FILE__
-CONFIG(release, debug|release): QMAKE_LFLAGS+=-s
+unix|macx:CONFIG(release, debug|release): QMAKE_LFLAGS+=-s
 
 darwin {
   CONFIG(debug, debug|release): SUWIDGETS_BUILDTYPE_SUFFIX=_debug
@@ -525,6 +539,8 @@ LIBS += -L$$SUWIDGETS_INSTALL_LIBS
 
 win32 {
   LIBS += -lwsock32 -lsuwidgets0
+  # vcpkg getopt-win32 (MSVC has no <getopt.h>)
+  LIBS += -lgetopt
 } else {
   LIBS += -lsuwidgets$$SUWIDGETS_BUILDTYPE_SUFFIX -ldl
 }

@@ -128,7 +128,7 @@ void
 NetForwarderUI::setCaptureSize(quint64 size)
 {
   this->ui->txLenLabel->setText(
-        formatCaptureSize(size * sizeof(float _Complex)));
+        formatCaptureSize(size * (2 * sizeof(float))));
 }
 
 void
